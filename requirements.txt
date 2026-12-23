@@ -1,0 +1,10 @@
+
+Flask
+Flask-Cors
+python-dotenv
+google-genai
+scikit-learn
+pandas
+numpy
+joblib
+gunicorn
