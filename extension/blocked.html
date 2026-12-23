@@ -1,0 +1,202 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Website Diblokir | PhishGuard AI</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background:
+                radial-gradient(circle at top, #172c42, transparent 50%),
+                #07111f;
+            color: #ffffff;
+            font-family: Arial, sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 25px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 650px;
+            text-align: center;
+            padding: 45px 35px;
+            background: rgba(18, 35, 54, 0.85);
+            border: 1px solid rgba(255, 90, 105, 0.3);
+            border-radius: 24px;
+            box-shadow: 0 20px 80px rgba(0, 0, 0, 0.4);
+            animation: appear 0.6s ease;
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .shield {
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 25px;
+            border-radius: 50%;
+            background: rgba(255, 70, 90, 0.12);
+            border: 1px solid rgba(255, 90, 105, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            color: #ff6477;
+            box-shadow: 0 0 35px rgba(255, 70, 90, 0.15);
+        }
+
+        .brand {
+            color: #55e6b0;
+            font-size: 13px;
+            letter-spacing: 4px;
+            font-weight: bold;
+            margin-bottom: 25px;
+        }
+
+        h1 {
+            font-size: 32px;
+            margin-bottom: 15px;
+        }
+
+        .description {
+            color: #aab8c9;
+            line-height: 1.7;
+            margin-bottom: 25px;
+        }
+
+        .warning {
+            background: rgba(255, 70, 90, 0.09);
+            border: 1px solid rgba(255, 90, 105, 0.2);
+            border-radius: 12px;
+            padding: 18px;
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .warning b {
+            color: #ff7383;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .warning p {
+            color: #c0cad7;
+            font-size: 13px;
+            line-height: 1.6;
+            overflow-wrap: anywhere;
+        }
+
+        .confidence {
+            color: #ff9aa5;
+            margin-bottom: 25px;
+            font-size: 14px;
+        }
+
+        button {
+            width: 100%;
+            border: none;
+            border-radius: 12px;
+            padding: 15px;
+            background: #55e6b0;
+            color: #07111f;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #83f5ca;
+            transform: translateY(-2px);
+        }
+
+        .footer {
+            margin-top: 25px;
+            color: #64758a;
+            font-size: 11px;
+            letter-spacing: 1px;
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 35px 20px;
+            }
+
+            h1 {
+                font-size: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main class="container">
+
+        <div class="brand">✳ PHISHGUARD AI</div>
+
+        <div class="shield">!</div>
+
+        <h1>Website Diblokir!</h1>
+
+        <p class="description">
+            PhishGuard AI mendeteksi indikasi phishing pada alamat website ini.
+            Halaman tidak dilanjutkan untuk membantu melindungi informasi pribadi kamu.
+        </p>
+
+        <div class="warning">
+            <b>⚠ LINK TERDETEKSI MENCURIGAKAN</b>
+            <p id="blockedUrl">Alamat website tidak tersedia.</p>
+        </div>
+
+        <div class="confidence">
+            Tingkat keyakinan model:
+            <strong id="confidence">Tidak tersedia</strong>
+        </div>
+
+        <button id="homeButton">
+            Kembali ke PhishGuard AI
+        </button>
+
+        <div class="footer">
+            YOUR DIGITAL SECURITY MATTERS · 2026
+        </div>
+
+    </main>
+
+    <script>
+        const params = new URLSearchParams(window.location.search);
+
+        const url = params.get("url");
+        const confidence = params.get("confidence");
+
+        document.getElementById("blockedUrl").textContent =
+            url || "Alamat website tidak tersedia.";
+
+        document.getElementById("confidence").textContent =
+            confidence ? confidence + "%" : "Tidak tersedia";
+
+        document.getElementById("homeButton").addEventListener("click", () => {
+            window.location.href = "http://127.0.0.1:5000/";
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,182 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PhishGuard AI | Security Center</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="app-layout">
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">🛡</div>
+            <div>
+                <h2>PhishGuard<span> AI</span></h2>
+                <small>CYBER SECURITY CENTER</small>
+            </div>
+        </div>
+
+        <div class="nav-label">MENU UTAMA</div>
+        <nav class="navigation">
+            <a href="#dashboard" class="nav-link active">◈ &nbsp; Dashboard</a>
+            <a href="#url-scanner" class="nav-link">⌕ &nbsp; URL Scanner</a>
+            <a href="#email-scanner" class="nav-link">✉ &nbsp; Email Analyzer</a>
+            <a href="#history-section" class="nav-link">◷ &nbsp; Riwayat Scan</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="system-status">
+                <span class="pulse"></span>
+                <div>
+                    <strong>Security Engine</strong>
+                    <small>Local server connected</small>
+                </div>
+            </div>
+            <small class="sidebar-version">PHISHGUARD AI · VERSION 1.0</small>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header class="topbar">
+            <div>
+                <div class="eyebrow">CYBERSECURITY / OVERVIEW</div>
+                <h1>Security Dashboard</h1>
+                <p>Monitor and protect your digital activity.</p>
+            </div>
+            <div class="topbar-right">
+                <div class="live-indicator"><span class="pulse"></span> SYSTEM ONLINE</div>
+                <div class="clock" id="clock">--:--:--</div>
+            </div>
+        </header>
+
+        <section id="dashboard" class="welcome-section">
+            <div>
+                <div class="eyebrow">AI-POWERED THREAT PROTECTION</div>
+                <h2>Stay one step ahead<br>of <span class="gradient-text">phishing threats.</span></h2>
+                <p>Deteksi tautan berbahaya dan analisis email mencurigakan<br>menggunakan kecerdasan buatan.</p>
+                <a href="#url-scanner" class="hero-button">Mulai Pemeriksaan ↗</a>
+            </div>
+            <div class="hero-shield">
+                <div class="shield-ring ring-one"></div>
+                <div class="shield-ring ring-two"></div>
+                <div class="shield-symbol">🛡️</div>
+                <div class="shield-caption">AI PROTECTION ACTIVE</div>
+            </div>
+        </section>
+
+        <section class="stats-grid">
+            <article class="stat-card">
+                <div class="stat-top"><span>Total Data Training</span><span class="stat-icon">▤</span></div>
+                <strong>11,430</strong>
+                <small>Dataset phishing dan legitimate</small>
+            </article>
+            <article class="stat-card">
+                <div class="stat-top"><span>Model Detection</span><span class="stat-icon">◈</span></div>
+                <strong>91.43%</strong>
+                <small>Akurasi pengujian Naive Bayes</small>
+            </article>
+            <article class="stat-card">
+                <div class="stat-top"><span>AI Security Layers</span><span class="stat-icon">⌘</span></div>
+                <strong>02</strong>
+                <small>Naive Bayes + Gemini AI</small>
+            </article>
+            <article class="stat-card">
+                <div class="stat-top"><span>Scan Tersimpan</span><span class="stat-icon">◷</span></div>
+                <strong id="historyCount">0</strong>
+                <small>Riwayat pemeriksaan browser ini</small>
+            </article>
+        </section>
+
+        <section id="url-scanner" class="scanner-section">
+            <div class="section-heading">
+                <div>
+                    <div class="eyebrow">LAYER 01 · MACHINE LEARNING</div>
+                    <h2>URL Threat Scanner</h2>
+                    <p>Periksa alamat website menggunakan model Naive Bayes.</p>
+                </div>
+                <span class="layer-badge">NAIVE BAYES</span>
+            </div>
+
+            <div class="scanner-card">
+                <label for="urlInput">MASUKKAN URL WEBSITE</label>
+                <div class="url-input-row">
+                    <div class="input-prefix">🔗</div>
+                    <input id="urlInput" type="text" placeholder="https://example.com" autocomplete="url">
+                    <button id="scanBtn" type="button">Scan URL <span>↗</span></button>
+                </div>
+                <div class="input-hint">Pastikan URL dimasukkan secara lengkap untuk mendapatkan hasil pemeriksaan.</div>
+                <div id="result" aria-live="polite"></div>
+            </div>
+        </section>
+
+        <section id="email-scanner" class="scanner-section">
+            <div class="section-heading">
+                <div>
+                    <div class="eyebrow">LAYER 02 · GENERATIVE AI</div>
+                    <h2>Email Threat Analyzer</h2>
+                    <p>Analisis pengirim, subjek, isi pesan, dan tautan email dengan Gemini AI.</p>
+                </div>
+                <span class="layer-badge purple">GEMINI AI</span>
+            </div>
+
+            <div class="email-card">
+                <form id="emailForm">
+                    <div class="form-grid">
+                        <div class="form-field">
+                            <label for="emailSender">ALAMAT PENGIRIM</label>
+                            <input id="emailSender" type="text" placeholder="Contoh: admin@example.com" required>
+                        </div>
+                        <div class="form-field">
+                            <label for="emailSubject">SUBJEK EMAIL</label>
+                            <input id="emailSubject" type="text" placeholder="Masukkan subjek email" required>
+                        </div>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="emailBody">ISI PESAN EMAIL</label>
+                        <textarea id="emailBody" rows="6" placeholder="Tempelkan isi email yang ingin dianalisis..." required></textarea>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="emailLinks">LINK DALAM EMAIL (JIKA ADA)</label>
+                        <textarea id="emailLinks" rows="2" placeholder="Masukkan link yang terdapat dalam email (opsional)"></textarea>
+                    </div>
+
+                    <button id="emailScanBtn" type="submit">Analisis Email dengan Gemini AI ↗</button>
+                </form>
+                <div id="emailResult" aria-live="polite"></div>
+            </div>
+        </section>
+
+        <section id="history-section" class="history-section">
+            <div class="section-heading">
+                <div>
+                    <div class="eyebrow">SECURITY ACTIVITY</div>
+                    <h2>Scan History</h2>
+                    <p>Riwayat pemeriksaan yang tersimpan di browser.</p>
+                </div>
+                <button id="clearHistory" class="secondary-button" type="button">Hapus Riwayat</button>
+            </div>
+            <div class="history-card">
+                <div id="scanHistory">
+                    <div class="empty-history">Belum ada aktivitas pemeriksaan.</div>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <span>🛡 PhishGuard AI</span>
+            <span>AI-Powered Phishing Detection System · 2026</span>
+        </footer>
+    </main>
+</div>
+
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
